@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Gracious Garments</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgb(34, 30, 30);
+      color: white;
+      padding: 10px 20px;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .nav-left, .nav-center, .nav-right {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .nav-center { justify-content: center; }
+    .nav-left { justify-content: flex-start; }
+    .nav-right { justify-content: flex-end; gap: 15px; }
+
+    .nav-center img { height: 60px; }
+
+    .cart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 5px;
+      padding: 5px 10px;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .cart i { color: goldenrod; font-size: 18px; }
+    .cart p {
+      background: black;
+      color: goldenrod;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #1e1e1e;
+      overflow-x: hidden;
+      transition: 0.4s;
+      padding-top: 60px;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 30px;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover { background-color: #333; }
+
+    .closebtn {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      font-size: 35px;
+      cursor: pointer;
+    }
+
+    /* Sidebar dropdown */
+    .dropdown-btn {
+      cursor: pointer;
+      display: block;
+      padding: 12px 30px;
+      font-size: 18px;
+      border: none;
+      background: none;
+      color: white;
+      text-align: left;
+      width: 100%;
+    }
+
+    .dropdown-btn i { float: right; transition: 0.3s; }
+    .dropdown-btn.active i { transform: rotate(90deg); }
+
+    .dropdown-container {
+      display: none;
+      background-color: #2a2a2a;
+      padding-left: 20px;
+    }
+
+    .dropdown-container a { padding: 10px 30px; font-size: 16px; }
+
+    /* Hero / About Us */
+    .hero {
+      text-align: center;
+      padding: 120px 20px 60px 20px; /* adjust for navbar */
+      background: #fff5f0;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      color: #5a3e36;
+      margin-bottom: 20px;
+    }
+    .hero p { font-size: 1.2rem; max-width: 700px; margin: auto; line-height: 1.6; }
+
+    /* Stats Section */
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 60px 20px;
+      background-color: #fff;
+    }
+    .stat-item { text-align: center; }
+    .stat-item h2 { font-size: 2.5rem; color: #d35400; margin: 0; }
+    .stat-item p { font-size: 1.1rem; margin: 5px 0 0 0; font-weight: 500; }
+
+    /* Mission */
+    .mission {
+      padding: 60px 20px;
+      background-color: #fff5f0;
+      text-align: center;
+    }
+    .mission h2 { color: #5a3e36; margin-bottom: 30px; font-size: 2rem; }
+    .mission p { max-width: 800px; margin: auto; font-size: 1rem; line-height: 1.6; }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 60px 20px;
+      background-color: #fff;
+    }
+    .testimonials h2 { text-align: center; margin-bottom: 40px; color: #5a3e36; }
+    .testimonial-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .testimonial {
+      background: #fff5f0;
+      padding: 30px;
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .testimonial img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    .testimonial h3 { margin: 0 0 10px 0; font-size: 1.2rem; color: #d35400; }
+    .testimonial p { font-size: 0.95rem; line-height: 1.4; color: #333; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.9rem;
+      background: #222;
+      color: #eee;
+    }
+    .footer a { color: #eee; text-decoration: none; margin: 0 10px; }
+
+    /* Responsive adjustments for navbar/sidebar */
+    @media (max-width: 1024px) {
+      .nav-center img { height: 50px; }
+    }
+    @media (max-width: 768px) {
+      .nav-center img { height: 45px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar fixed-top">
+    <div class="nav-left">
+      <i class="fa-solid fa-bars menu-icon" onclick="openMenu()" style="font-size: 28px; cursor: pointer;"></i>
+    </div>
+    <div class="nav-center">
+       <h1><span style="font-family: 'Times New Roman', Times, serif;font-size: xx-large;">GG</span > <span style="font-size: 28px;font-family: Arial, Helvetica, sans-serif;padding-top: 2px; color: rgb(226, 120, 81);">Garments</span></h1>
+      </div>
+    <div class="nav-right">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <a href="compraison full.html"><i style="color: white;" class="fa-solid fa-right-left"></i></a>
+   
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sideMenu" class="sidebar">
+    <span class="closebtn" onclick="closeMenu()">×</span>
+    <a href="index.html">Home</a>
+    <a href="javascript:void(0);" class="dropdown-btn">Shop <i class="fa fa-caret-down"></i></a>
+    <div class="dropdown-container">
+      <a href="mens.html">Mens</a>
+      <a href="womens.html">Womens</a>
+    </div>
+            <a href="javascript:void(0);" class="dropdown-btn">Brands <i class="fa fa-caret-down"></i></a>
+    <div class="dropdown-container">
+      <a href="b_gulahmed.html">Gul Ahmed</a>
+      <a href="b_khaadi.html">Khaadi</a>
+    </div>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>BEST FASHION COLLECTION FOR ALL GENERATIONS</h1>
+    <p>At Gracious Garments, we craft fashion that empowers you to <strong>LOOK GOOD, FEEL GRACIOUS</strong>. We blend timeless elegance with modern flair to make every outfit special for every occasion.</p>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat-item">
+      <h2>100+</h2>
+      <p>Unique Products</p>
+    </div>
+    <div class="stat-item">
+      <h2>30+</h2>
+      <p>Happy Customers</p>
+    </div>
+    <div class="stat-item">
+      <h2>10+</h2>
+      <p>Brands</p>
+    </div>
+    <div class="stat-item">
+      <h2>10+</h2>
+      <p>Awards Won</p>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission">
+    <h2>Our Mission</h2>
+    <p>We are committed to delivering quality fashion that makes every customer feel confident and stylish. Our mission is to innovate, inspire, and celebrate individuality with every garment we create. Trusted by thousands, we continue to grow and serve with passion.</p>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <h2>What Customers Say About Us!</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <img src="https://thumbs.dreamstime.com/b/portrait-handsome-smiling-young-man-folded-arms-smiling-joyful-cheerful-men-crossed-hands-isolated-studio-shot-172869765.jpg" alt="Customer photo">
+        <h3>Jane Doe</h3>
+        <p>“Absolutely love the collection! The quality and designs are outstanding. I feel so confident wearing their outfits.”</p>
+      </div>
+      <div class="testimonial">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQffVXFgYxENiH-VLaMIoiIgkDilyO2hA9VIw&s" alt="Customer photo">
+        <h3>John Smith</h3>
+        <p>“Amazing service and beautiful clothing. Every purchase has been perfect. Highly recommended!”</p>
+      </div>
+      <div class="testimonial">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg5Kks2fYyr4e6ZhA4CL7udtaro5So6epU8A&s" alt="Customer photo">
+        <h3>Emily Clark</h3>
+        <p>“Gracious Garments never disappoints. Timeless fashion, great fit, and excellent support. Love it!”</p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Customer Care • Shipping & Handling • Privacy Policy • Terms of Use</p>
+    <p>Address: Aptech Computer Education Garden Center, Pakistan | Email: aptech@gmail.com | Phone: +92-331-3689607</p>
+    <p>Follow Us: [Facebook] [Instagram] [Twitter]</p>
+  </footer>
+
+  <script>
+    function openMenu() { document.getElementById("sideMenu").style.width = "250px"; }
+    function closeMenu() { document.getElementById("sideMenu").style.width = "0"; }
+
+    // Sidebar Shop dropdown
+    var dropdown = document.getElementsByClassName("dropdown-btn");
+    for (let i = 0; i < dropdown.length; i++) {
+      dropdown[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var content = this.nextElementSibling;
+        content.style.display = (content.style.display === "block") ? "none" : "block";
+      });
+    }
+  </script>
+
+</body>
+</html>

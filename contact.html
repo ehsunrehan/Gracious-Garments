@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combined Project</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fbffff;
+      color: rgb(0, 0, 0);
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgb(34, 30, 30);
+      color: white;
+      padding: 10px 20px;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .nav-left,
+    .nav-center,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .nav-center {
+      justify-content: center;
+    }
+
+    .nav-left {
+      justify-content: flex-start;
+    }
+
+    .nav-right {
+      justify-content: flex-end;
+      gap: 15px;
+    }
+
+    .nav-center img {
+      height: 60px;
+    }
+
+    .cart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 5px;
+      padding: 5px 10px;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .cart i {
+      color: goldenrod;
+      font-size: 18px;
+    }
+
+    .cart p {
+      background: black;
+      color: goldenrod;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #1e1e1e;
+      overflow-x: hidden;
+      transition: 0.4s;
+      padding-top: 60px;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+    }
+
+    .sidebar a,
+    .dropdown-btn {
+      display: block;
+      padding: 12px 30px;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s;
+      background: none;
+      border: none;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .sidebar a:hover,
+    .dropdown-btn:hover {
+      background-color: #333;
+    }
+
+    .closebtn {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      font-size: 35px;
+      cursor: pointer;
+    }
+
+    /* Dropdown container */
+    .dropdown-container {
+      background-color: #2a2a2a;
+      padding-left: 20px;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.3s ease;
+    }
+
+    .dropdown-btn i {
+      float: right;
+      transition: transform 0.3s ease;
+      transform: rotate(0deg);
+    }
+
+    .dropdown-btn.active i {
+      transform: rotate(-90deg);
+    }
+    /* Sidebar dropdown links */
+.dropdown-container a {
+  display: block;
+  padding: 12px 30px;   /* same as main dropdown button */
+  font-size: 16px;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.dropdown-container a:hover {
+  
+  background-color: #333; /* optional */
+}
+
+
+    /* Main Content */
+    main {
+      text-align: center;
+      padding: 120px 20px 50px;
+    }
+
+    .newsletter {
+      margin-top: 50px;
+    }
+
+    .newsletter input {
+      padding: 10px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .newsletter button {
+      padding: 10px 15px;
+      background: goldenrod;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .newsletter button:hover {
+      background: #d4a017;
+    }
+
+    footer {
+      background: #fbffff;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #000000;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    /* Useful Links */
+    .links {
+      margin-top: 22px;
+      max-width: 95%;
+      width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+      padding: 0 15px;
+      box-sizing: border-box;
+    }
+
+    details {
+      border-top: 1px solid #333;
+      padding: 10px 0;
+      width: 100%;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgb(0, 0, 0);
+      padding: 8px 0;
+    }
+
+    details[open] summary {
+      color: rgb(0, 0, 0);
+    }
+
+    .links-list {
+      padding: 8px 0 15px 15px;
+      color: #000000;
+    }
+
+    .links-list a {
+      display: block;
+      padding: 5px 0;
+      text-decoration: none;
+      color: #000000;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .links-list a:hover {
+      color: rgb(0, 0, 0);
+    }
+
+    
+    #location {
+  text-align: center;
+  margin-top: 50px;
+}
+
+#location h2 {
+  margin-bottom: 10px;
+}
+
+        /* Footer */
+        .footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.9rem;
+      background: #222;
+      color: #eee;
+    }
+    .footer a { color: #eee; text-decoration: none; margin: 0 10px; }
+
+    /* --- Responsive --- */
+    @media (max-width: 1024px) {
+      .nav-center img {
+        height: 50px;
+      }
+
+      main {
+        padding-top: 100px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 8px 15px;
+      }
+
+      .nav-center img {
+        height: 45px;
+      }
+
+      .sidebar {
+        width: 0;
+        height: 100%;
+        padding-top: 80px;
+      }
+
+      .sidebar a,
+      .dropdown-btn {
+        font-size: 16px;
+        padding: 10px 25px;
+      }
+
+      .closebtn {
+        top: 10px;
+        right: 20px;
+        font-size: 32px;
+      }
+
+      .newsletter input {
+        width: 200px;
+        font-size: 14px;
+      }
+
+      .newsletter button {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+
+      main {
+        padding-top: 90px;
+      }
+
+      .links {
+        width: 90%;
+        padding: 0 10px;
+      }
+
+      .links-list {
+        padding-left: 10px;
+      }
+
+      .links-list a {
+        font-size: 14px;
+        padding: 4px 0;
+      }
+
+      summary {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar fixed-top">
+    <div class="nav-left">
+      <i class="fa-solid fa-bars" onclick="openMenu()" style="font-size: 28px; cursor: pointer;"></i>
+    </div>
+    <div class="nav-center">
+      <h1><span style="font-family: 'Times New Roman', Times, serif;font-size: xx-large;">GG</span > <span style="font-size: 28px;font-family: Arial, Helvetica, sans-serif;padding-top: 2px; color: rgb(226, 120, 81);">Garments</span></h1>
+     </div>
+    <div class="nav-right">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <a href="compraison full.html"><i class="fa-solid fa-right-left" style="color:white;"></i></a>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sideMenu" class="sidebar">
+    <span class="closebtn" onclick="closeMenu()">×</span>
+    <a href="index.html">Home</a>
+
+    <button class="dropdown-btn">Shop <i class="fa fa-caret-left"></i></button>
+    <div class="dropdown-container">
+      <a href="mens.html">Mens</a>
+      <a href="womens.html">Womens</a>
+    
+    </div>
+            <a href="javascript:void(0);" class="dropdown-btn">Brands <i class="fa fa-caret-down"></i></a>
+    <div class="dropdown-container">
+      <a href="b_gulahmed.html">Gul Ahmed</a>
+      <a href="b_khaadi.html">Khaadi</a>
+    </div>
+
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <h2>Contact With Us</h2>
+    <p>Subscribe to our newsletter & get early access to new collections, discounts & more...</p>
+
+    <div class="newsletter">
+      <input type="email" placeholder="Enter your email">
+      <a href="contact.html"><button>Subscribe</button></a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Email: <a href="/navbar/home.html">graciousgarmentstore.com</a></p>
+    <p>Call: +92 331-3989607 (10 AM - 7 PM)</p>
+  </footer>
+
+  <!-- Useful Links -->
+  <div class="links">
+    <details>
+      <summary>Useful Links</summary>
+      <div class="links-list">
+        <a href="mens.html">Shop</a>
+        <a href="index.html">New Arrivals</a>
+        <a href="contact.html">Offers</a>
+        <a href="contact.html">Track Order</a>
+      </div>
+    </details>
+
+    <details>
+      <summary>Help Center</summary>
+      <div class="links-list">
+        <a href="contact.html">Contact Us</a>
+        <a href="contact.html">Returns & Refunds</a>
+        <a href="contact.html">Shipping Info</a>
+        <a href="contact.html">FAQs</a>
+      </div>
+    </details>
+  </div>
+
+  <br>
+<br>
+ <!-- Store Location Section -->
+ <section id="location" style="padding:60px 20px; background:white; text-align:center;">
+  <h2 style="color:#5a3e36; margin-bottom:15px;">Our Store Location</h2>
+  <p style="font-size:1.1rem; margin-bottom:30px;">
+    You can find us at the location below:
+  </p>
+  
+  <div style="width:100%; max-width:1000px; height:450px; margin:auto; border-radius:8px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.9024867479548!2d67.02166607442994!3d24.867179844990453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e6b1566c46f%3A0x65318f4eb62c7aa8!2sAptech%20Computer%20Education%20Garden%20Center!5e0!3m2!1sen!2s!4v1763025422593!5m2!1sen!2s" 
+      width="100%" 
+      height="100%" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Customer Care • Shipping & Handling • Privacy Policy • Terms of Use</p>
+    <p>Address: Aptech Computer Education Garden Center, Pakistan | Email: aptech@gmail.com | Phone: +92-331-3689607</p>
+    <p>Follow Us: [Facebook] [Instagram] [Twitter]</p>
+  </footer>
+
+  <script>
+    function openMenu() { document.getElementById("sideMenu").style.width = "250px"; }
+    function closeMenu() { document.getElementById("sideMenu").style.width = "0"; }
+
+    // Dropdown toggle
+    var dropdown = document.getElementsByClassName("dropdown-btn");
+    for (let i = 0; i < dropdown.length; i++) {
+      dropdown[i].addEventListener("click", function () {
+        this.classList.toggle("active");
+        var content = this.nextElementSibling;
+        if (content.style.maxHeight) {
+          content.style.maxHeight = null;
+        } else {
+          content.style.maxHeight = content.scrollHeight + "px";
+        }
+      });
+    }
+  </script>
+
+</body>
+
+</html>

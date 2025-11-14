@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easy Product Comparison</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      text-align: center;
+      padding: 40px;
+    }
+
+    select, button {
+      padding: 10px;
+      margin: 8px;
+      border-radius: 10px;
+      border: 1px solid #bbb;
+      font-size: 15px;
+    }
+
+    button {
+      background-color: #ff0066;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #e6005c;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: left;
+    }
+
+    .card img {
+      width: 100px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .vs {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff0066;
+      align-self: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1> Easy Brand Product Comparison</h1>
+
+  <div>
+    <select id="gender" onchange="updateProductTypes()">
+      <option value="">Select Gender</option>
+      <option value="Men">Men</option>
+      <option value="Women">Women</option>
+    </select>
+
+    <select id="brand1">
+      <option value="">Select Brand 1</option>
+      <option value="Khaadi">Khaadi</option>
+      <option value="Gul Ahmed">Gul Ahmed</option>
+    </select>
+
+    <select id="brand2">
+      <option value="">Select Brand 2</option>
+      <option value="Khaadi">Khaadi</option>
+      <option value="Gul Ahmed">Gul Ahmed</option>
+    </select>
+
+    <select id="type">
+      <option value="">Select Product Type</option>
+    </select>
+
+    <button onclick="showProducts()">Show Products</button>
+  </div>
+
+  <div style="margin-top:20px;">
+    <select id="product1"></select>
+    <span class="vs">VS</span>
+    <select id="product2"></select>
+    <button onclick="compare()">Compare</button>
+  </div>
+
+  <div id="compareBox" class="container"></div>
+
+<script>
+
+
+  const genderTypes = {
+    "Men": ["Kurta", "Shalwar Kameez"],
+    "Women": ["Lawn Collection", "Embroidery Suit"]
+  };
+
+
+  const products = {
+    "Men": {
+      "Khaadi": {
+        "Kurta": [
+          { name: "2 Piece Embroidered Suit", image: "https://garmentstore.netlify.app/images/p-s-7.jpg", price: "Rs 1,799", fabric: "Cotton", color: "Off White", style: "Simple", size: "S, M, L", rating: "★★★★☆", delivery: "5 Days",  returnPolicy: "14 Days", availability: "In Stock" }
+        ],
+        "Shalwar Kameez": [
+          { name: "Self Jaquard Kurta", image: "https://garmentstore.netlify.app/images/h-p-2.jpg", price: "Rs 1,199", fabric: "Jaquard", color: "Royal Blue", style: "Simple", size: "S, M, L,", rating: "★★★★☆", delivery: "2 Days",  returnPolicy: "7 Days", availability: "In Stock" }
+        ]
+      },
+      "Gul Ahmed": {
+        "Kurta": [
+          { name: "Printed | Cotton", image: "https://garmentstore.netlify.app/images/p-s-39.jpg", price: "Rs 1,199", fabric: "Cotton ", color: "Royal Blue", style: "Simple", size: "S, M, L", rating: "★★★★☆", delivery: "3 Days",  returnPolicy: "7 Days", availability: "In Stock" }
+        ],
+        "Shalwar Kameez": [
+          { name: "Printed | Cotton Suit", image: "https://garmentstore.netlify.app/images/h-p-5.jpg", price: "Rs 1,499", fabric: "Cotton", color: "Navy Blue", style: "Simple", size: "S, M, L", rating: "★★★★☆", delivery: "4 Days",  returnPolicy: "No Return", availability: "In Stock" }
+        ]
+      }
+    },
+
+    "Women": {
+      "Khaadi": {
+        "Lawn Collection": [
+        { name: "2 Piece Printed Lawn Suit", image: "https://garmentstore.netlify.app/images/H-p-1.jpg", price: "Rs 1,599", fabric: "Lawn", color: "Olive Green and Coral Pink<", style: "Mix Color", size: "M, L", rating: "★★★★☆", delivery: "3 Days", returnPolicy: "14 Days", availability: "In Stock" }
+        ],
+        "Embroidery Suit": [
+        { name: "Embrioded Raw Silk Shirt", image: "https://garmentstore.netlify.app/images/H-p-17.jpg", price: "Rs 1,299", fabric: "Silk", color: "Black", style: "Simple", size: "S, M, L", rating: "★★★★☆", delivery: "4 Days", returnPolicy: "7 Days", availability: "In Stock" }
+        ]
+
+      },
+
+      "Gul Ahmed": {
+        "Lawn Collection": [
+          { name: "2 Piece Printed Lawn Suit", image: "https://garmentstore.netlify.app/images/p-s-50.jpg", price: "Rs 1,199", fabric: "Lawn", color: "Olive Green with Multicolor Circular", style: "Modern Abstract Printed Straight Kurta", size: "S, L", rating: "★★★★☆", delivery: "5 Days", returnPolicy: "5 Days", availability: "In Stock" }
+        ],
+        "Embroidery Suit": [
+          { name: "3 Piece Printed Embroided Suit", image: "https://garmentstore.netlify.app/images/p-s-22.jpg", price: "Rs 1,799", fabric: "Lawn", color: "Teal Green with Red-White Mustard", style: "Traditional Printed Straight Kurta", size: "S, M, L", rating: "★★★★☆", delivery: "7 Days", returnPolicy: "7 Days", availability: "In Stock" }
+        ]
+      }
+    }
+  };
+
+
+
+  function updateProductTypes() {
+    let gender = document.getElementById("gender").value;
+    let typeSelect = document.getElementById("type");
+
+    typeSelect.innerHTML = "<option value=''>Select Product Type</option>";
+
+    if (gender !== "") {
+      let types = genderTypes[gender];
+
+      for (let i = 0; i < types.length; i++) {
+        typeSelect.innerHTML += "<option>" + types[i] + "</option>";
+      }
+    }
+  }
+
+
+  function showProducts() {
+
+    let gender = document.getElementById("gender").value;
+    let brand1 = document.getElementById("brand1").value;
+    let brand2 = document.getElementById("brand2").value;
+    let type = document.getElementById("type").value;
+
+    // Better alerts
+    if (gender === "") {
+      alert("Select gender first!");
+      return;
+    }
+
+    if (brand1 === "" || brand2 === "") {
+      alert("Please select both brands!");
+      return;
+    }
+
+    if (brand1 === brand2) {
+      alert("Both brands cannot be the same!");
+      return;
+    }
+
+    if (type === "") {
+      alert("Please select a product type!");
+      return;
+    }
+
+    let p1 = document.getElementById("product1");
+    let p2 = document.getElementById("product2");
+
+    p1.innerHTML = "<option value=''>Select Product</option>";
+    p2.innerHTML = "<option value=''>Select Product</option>";
+
+    let list1 = products[gender][brand1][type];
+    let list2 = products[gender][brand2][type];
+
+    for (let i = 0; i < list1.length; i++) {
+      p1.innerHTML += "<option value='" + i + "'>" + list1[i].name + "</option>";
+    }
+
+    for (let i = 0; i < list2.length; i++) {
+      p2.innerHTML += "<option value='" + i + "'>" + list2[i].name + "</option>";
+    }
+
+  }
+
+
+  function compare() {
+
+    let g = document.getElementById("gender").value;
+    let b1 = document.getElementById("brand1").value;
+    let b2 = document.getElementById("brand2").value;
+    let type = document.getElementById("type").value;
+
+    let i1 = document.getElementById("product1").value;
+    let i2 = document.getElementById("product2").value;
+
+    if (i1 === "" || i2 === "") {
+      alert("Select both products!");
+      return;
+    }
+
+    let p1 = products[g][b1][type][i1];
+    let p2 = products[g][b2][type][i2];
+
+    let box = document.getElementById("compareBox");
+
+    box.innerHTML =
+      "<div class='card'>" +
+      "<img src='" + p1.image + "'>" +
+      "<h3>" + b1 + " - " + p1.name + "</h3>" +
+      "<p><b>Price:</b> " + p1.price + "</p>" +
+      "<p><b>Fabric:</b> " + p1.fabric + "</p>" +
+      "<p><b>Color:</b> " + p1.color + "</p>" +
+      "<p><b>Style:</b> " + p1.style + "</p>" +
+      "<p><b>Size:</b> " + p1.size + "</p>" +
+      "<p><b>Delivery:</b> " + p1.delivery + "</p>" +
+      "<p><b>Return Policy:</b> " + p1.returnPolicy + "</p>" +
+      "<p><b>Availability:</b> " + p1.availability + "</p>" +
+      "<p><b>Rating:</b> " + p1.rating + "</p>" +
+      "</div>" +
+
+      "<div class='vs'>VS</div>" +
+
+      "<div class='card'>" +
+      "<img src='" + p2.image + "'>" +
+      "<h3>" + b2 + " - " + p2.name + "</h3>" +
+      "<p><b>Price:</b> " + p2.price + "</p>" +
+      "<p><b>Fabric:</b> " + p2.fabric + "</p>" +
+      "<p><b>Color:</b> " + p2.color + "</p>" +
+      "<p><b>Style:</b> " + p2.style + "</p>" +
+      "<p><b>Size:</b> " + p2.size + "</p>" +
+      "<p><b>Delivery:</b> " + p2.delivery + "</p>" +
+      "<p><b>Return Policy:</b> " + p2.returnPolicy + "</p>" +
+      "<p><b>Availability:</b> " + p2.availability + "</p>" +
+      "<p><b>Rating:</b> " + p2.rating + "</p>" +
+      "</div>";
+  }
+
+</script>
+
+
+</body>
+</html>
